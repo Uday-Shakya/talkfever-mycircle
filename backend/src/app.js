@@ -52,6 +52,14 @@ if (env.nodeEnv !== 'test') {
   app.use('/api/auth', authLimiter);
 }
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    service: 'My Circle API',
+    status: 'ok',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', async (_req, res, next) => {
   try {
     await query('SELECT 1');
