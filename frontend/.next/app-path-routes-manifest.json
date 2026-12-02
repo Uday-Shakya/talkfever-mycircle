@@ -1,0 +1,10 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/discover/page": "/discover",
+  "/activity/page": "/activity",
+  "/page": "/",
+  "/login/page": "/login",
+  "/register/page": "/register",
+  "/settings/page": "/settings",
+  "/circle/page": "/circle"
+}

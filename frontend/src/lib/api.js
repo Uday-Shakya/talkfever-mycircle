@@ -1,5 +1,10 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') || 'http://localhost:4000/api';
+const rawApiUrl = (
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 const TOKEN_STORAGE_KEY = 'my_circle_token';
 
