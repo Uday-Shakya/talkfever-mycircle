@@ -1,0 +1,74 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const { env } = require('./config/env');
+const { query } = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const circleRoutes = require('./routes/circleRoutes');
+const connectionRoutes = require('./routes/connectionRoutes');
+const blockRoutes = require('./routes/blockRoutes');
+const activityRoutes = require('./routes/activityRoutes');
+const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
+
+const app = express();
+
+app.use(helmet());
+
+const allowedOrigins = env.corsOrigin
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+  })
+);
+
+app.use(express.json({ limit: '512kb' }));
+
+if (env.nodeEnv !== 'test') {
+  const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      error: {
+        code: 'RATE_LIMITED',
+        message: 'Too many authentication attempts. Please try again later.',
+        details: [],
+      },
+    },
+  });
+  app.use('/api/auth', authLimiter);
+}
+
+app.get('/api/health', async (_req, res, next) => {
+  try {
+    await query('SELECT 1');
+    res.status(200).json({ status: 'ok', database: 'connected' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/circle', circleRoutes);
+app.use('/api/connections', connectionRoutes);
+app.use('/api/blocks', blockRoutes);
+app.use('/api/activity', activityRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+module.exports = app;
