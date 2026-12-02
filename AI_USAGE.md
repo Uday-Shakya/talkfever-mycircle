@@ -1,5 +1,7 @@
 This project was built with the assistance of AI tools, which I used for planning, code generation, and review, while I made the final design decisions and verified that the code works.
 
+**AI model used: Gemini 4 Hydrogen in Antigravity IDE.**
+
 The first Prompt I Used was 
 "Hey! I need your help building a small web app called a User Networking System. The core feature is something called "My Circle," where people can find each other and build connections.
 
@@ -53,3 +55,5 @@ Please start by walking me through your plan for the architecture and database d
 At the end, I'd like the full source code, a database schema or migration file, a README with setup steps and your design decisions, and short deployment notes (something like Vercel for the frontend, Render or Railway for the backend, and Neon or Supabase for the database).
 
 Thanks!"
+The second prompt I used was "Great Work Now you Job Is To Build the landing page forapp, I want it to be very creative and engaging, and also mobile friendly,and also add the Profile Avatar can also be uploaded from the local Storage"
+
